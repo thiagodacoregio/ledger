@@ -1,6 +1,11 @@
 package com.thiago.ledger.account;
 
-import jakarta.persistence.*;
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.Table;
 import org.hibernate.annotations.JdbcTypeCode;
 import org.hibernate.type.SqlTypes;
 
@@ -9,6 +14,7 @@ import java.time.Instant;
 @Entity
 @Table(name = "account")
 public class Account {
+
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
@@ -24,10 +30,10 @@ public class Account {
     private Instant createdAt;
 
     protected Account() {
+        // Required by JPA
     }
 
-    public Account(Long id, String ownerName, String currency) {
-        this.id = id;
+    public Account(String ownerName, String currency) {
         this.ownerName = ownerName;
         this.currency = currency;
         this.createdAt = Instant.now();
